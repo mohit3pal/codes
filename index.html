@@ -3,31 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Student CRUD – Laravel code</title>
+<title>Code</title>
 <style>
-:root { --bg:#fafaf7; --fg:#1f2328; --muted:#5b636b; --code-bg:#f0f1ee; --border:#d9dbd5; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#16181a; --fg:#e4e6e8; --muted:#9aa1a8; --code-bg:#1f2224; --border:#33373a; }
-}
-* { box-sizing:border-box; }
-body { margin:0; padding:2rem 1rem 4rem; background:var(--bg); color:var(--fg);
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.5; }
-main { max-width:900px; margin:0 auto; }
-h1 { font-size:1.6rem; margin:0 0 .25rem; }
-p.sub { margin:0 0 2rem; color:var(--muted); }
-h2 { font-size:1rem; font-weight:600; margin:2rem 0 .5rem; font-family:ui-monospace,Menlo,Consolas,monospace; }
-pre { margin:0; padding:1rem; overflow-x:auto; background:var(--code-bg);
-  border:1px solid var(--border); border-radius:6px; }
-code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85rem; line-height:1.55; tab-size:4; }
+html, body { margin:0; padding:0; background:#000; color:#000; }
+pre { margin:0; padding:1rem; background:#000; color:#000; border:0;
+  font-family:ui-monospace,Menlo,Consolas,monospace; font-size:14px; line-height:1.5; tab-size:4; overflow-x:auto; }
+::selection { background:#fff; color:#000; }
 </style>
 </head>
 <body>
-<main>
-<h1>Student CRUD – Laravel code</h1>
-<p class="sub">Routes, controller, view and models. Shown as text only; nothing on this page runs.</p>
-<section>
-<h2>routes/web.php</h2>
-<pre><code>use App\Http\Controllers\Controller;
+<pre>use App\Http\Controllers\Controller;
 use App\Http\Controllers\StudentController;
 use App\Models\Student;
 use Illuminate\Support\Facades\Route;
@@ -40,11 +25,11 @@ Route::get('/student', [StudentController::class , 'view']);
 Route::post('/student', [StudentController::class , 'store']);
 Route::get('/student/list', [StudentController::class,'list']);
 Route::put('/student/{id}',[StudentController::class , 'update']);
-Route::delete('/student/{id}',[StudentController::class , 'destroy']);</code></pre>
-</section>
-<section>
-<h2>app/Http/Controllers/StudentController.php</h2>
-<pre><code>namespace App\Http\Controllers;
+Route::delete('/student/{id}',[StudentController::class , 'destroy']);
+
+
+
+namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\Student;
@@ -88,11 +73,11 @@ class StudentController extends Controller
       $id-&gt;delete($id);
       return response()-&gt;json(['message' =&gt; 'Student deleted successfully']);
     }
-}</code></pre>
-</section>
-<section>
-<h2>resources/views/view.blade.php</h2>
-<pre><code>&lt;!DOCTYPE html&gt;
+}
+
+
+
+&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 
 &lt;head&gt;
@@ -237,11 +222,11 @@ class StudentController extends Controller
     &lt;/Script&gt;
 &lt;/body&gt;
 
-&lt;/html&gt;</code></pre>
-</section>
-<section>
-<h2>app/Models/Student.php</h2>
-<pre><code>namespace App\Models;
+&lt;/html&gt;
+
+
+
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -261,11 +246,11 @@ class Student extends Model
     public function course(){
           return $this-&gt;belongsTo(Course::class);
     }
-}</code></pre>
-</section>
-<section>
-<h2>app/Models/Course.php</h2>
-<pre><code>namespace App\Models;
+}
+
+
+
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -281,8 +266,6 @@ class Course extends Model
     public function student(){
         return $this-&gt;hasMany(Student::class);
     }
-}</code></pre>
-</section>
-</main>
+}</pre>
 </body>
 </html>

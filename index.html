@@ -1,6 +1,6 @@
 <pre>
     <p>
-    //////////route//////////
+   
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\StudentController;
 use App\Models\Student;
@@ -16,7 +16,7 @@ Route::get('/student/list', [StudentController::class,'list']);
 Route::put('/student/{id}',[StudentController::class , 'update']);
 Route::delete('/student/{id}',[StudentController::class , 'destroy']);
 
-//////////controller///////////////
+
 
 <?php
 
@@ -66,7 +66,7 @@ class StudentController extends Controller
     }
 }
 
-///////////////////view//////////////////
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -215,8 +215,7 @@ class StudentController extends Controller
 
 </html>
 
-////////Models////////////////
-/////////////////Student////////////////
+
 
 <?php
 
@@ -241,7 +240,7 @@ class Student extends Model
           return $this->belongsTo(Course::class);
     }
 }
-/////////////////course///////////////////
+
 
 <?php
 

@@ -1,7 +1,33 @@
-<pre>
-    <p>
-   
-use App\Http\Controllers\Controller;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student CRUD – Laravel code</title>
+<style>
+:root { --bg:#fafaf7; --fg:#1f2328; --muted:#5b636b; --code-bg:#f0f1ee; --border:#d9dbd5; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#16181a; --fg:#e4e6e8; --muted:#9aa1a8; --code-bg:#1f2224; --border:#33373a; }
+}
+* { box-sizing:border-box; }
+body { margin:0; padding:2rem 1rem 4rem; background:var(--bg); color:var(--fg);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.5; }
+main { max-width:900px; margin:0 auto; }
+h1 { font-size:1.6rem; margin:0 0 .25rem; }
+p.sub { margin:0 0 2rem; color:var(--muted); }
+h2 { font-size:1rem; font-weight:600; margin:2rem 0 .5rem; font-family:ui-monospace,Menlo,Consolas,monospace; }
+pre { margin:0; padding:1rem; overflow-x:auto; background:var(--code-bg);
+  border:1px solid var(--border); border-radius:6px; }
+code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85rem; line-height:1.55; tab-size:4; }
+</style>
+</head>
+<body>
+<main>
+<h1>Student CRUD – Laravel code</h1>
+<p class="sub">Routes, controller, view and models. Shown as text only; nothing on this page runs.</p>
+<section>
+<h2>routes/web.php</h2>
+<pre><code>use App\Http\Controllers\Controller;
 use App\Http\Controllers\StudentController;
 use App\Models\Student;
 use Illuminate\Support\Facades\Route;
@@ -14,13 +40,11 @@ Route::get('/student', [StudentController::class , 'view']);
 Route::post('/student', [StudentController::class , 'store']);
 Route::get('/student/list', [StudentController::class,'list']);
 Route::put('/student/{id}',[StudentController::class , 'update']);
-Route::delete('/student/{id}',[StudentController::class , 'destroy']);
-
-
-
-
-
-namespace App\Http\Controllers;
+Route::delete('/student/{id}',[StudentController::class , 'destroy']);</code></pre>
+</section>
+<section>
+<h2>app/Http/Controllers/StudentController.php</h2>
+<pre><code>namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\Student;
@@ -32,91 +56,91 @@ class StudentController extends Controller
 
     public function view(){
         $data = Course::all();
-        return view('view', ['data' => $data]);
+        return view('view', ['data' =&gt; $data]);
     }
 
     public function list(){
-        return response()->json(Student::with('course')->get());
+        return response()-&gt;json(Student::with('course')-&gt;get());
     }
     public function store(Request $request){
 
-        $data = $request->validate([
-            'name' => 'required|string',
-            'email' => 'required|string',
-            'course_id' => 'required|string'
+        $data = $request-&gt;validate([
+            'name' =&gt; 'required|string',
+            'email' =&gt; 'required|string',
+            'course_id' =&gt; 'required|string'
         ]);
           Student::create($data);
-        return response()->json(['message' => 'student added successfully']);
+        return response()-&gt;json(['message' =&gt; 'student added successfully']);
     }
 
     public function update(Request $request , Student $id){
 
-        $data = $request->validate([
-            'name' => 'required|string',
-            'email' => 'required|string',
-            'course_id' => 'required|string'
+        $data = $request-&gt;validate([
+            'name' =&gt; 'required|string',
+            'email' =&gt; 'required|string',
+            'course_id' =&gt; 'required|string'
         ]);
-          $id->update($data);
-        return response()->json(['message' => 'student updated successfully']);
+          $id-&gt;update($data);
+        return response()-&gt;json(['message' =&gt; 'student updated successfully']);
     }
 
     public function destroy( Student $id){
-      $id->delete($id);
-      return response()->json(['message' => 'Student deleted successfully']);
+      $id-&gt;delete($id);
+      return response()-&gt;json(['message' =&gt; 'Student deleted successfully']);
     }
-}
+}</code></pre>
+</section>
+<section>
+<h2>resources/views/view.blade.php</h2>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
 
-
-
-<pre><!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <script src="https://code.jquery.com/jquery-4.0.0.min.js"
-        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
-    <style>
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;&lt;/title&gt;
+    &lt;meta name="csrf-token" content="{{ csrf_token() }}"&gt;
+    &lt;script src="https://code.jquery.com/jquery-4.0.0.min.js"
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"&gt;&lt;/script&gt;
+    &lt;style&gt;
         #edit-div {
             display: none;
         }
-    </style>
-</head>
+    &lt;/style&gt;
+&lt;/head&gt;
 
-<body>
-    <input type="hidden" id="id">
-    Name<input type="text" id="name"><br>
-    Email<input type="text" id="email"><br>
-    Course<select id="course_id">
-        <option value="" selected disabled>select course</option>
+&lt;body&gt;
+    &lt;input type="hidden" id="id"&gt;
+    Name&lt;input type="text" id="name"&gt;&lt;br&gt;
+    Email&lt;input type="text" id="email"&gt;&lt;br&gt;
+    Course&lt;select id="course_id"&gt;
+        &lt;option value="" selected disabled&gt;select course&lt;/option&gt;
         @foreach ($data as $content)
-            <option value="{{ $content->id }}">
-                {{  $content->course_name }}
-            </option>
+            &lt;option value="{{ $content-&gt;id }}"&gt;
+                {{  $content-&gt;course_name }}
+            &lt;/option&gt;
         @endforeach
-    </select>
-    <input type="submit" id="create-btn" value="Create">
+    &lt;/select&gt;
+    &lt;input type="submit" id="create-btn" value="Create"&gt;
 
-    <table border="1">
-        <tbody id="rows"></tbody>
-    </table>
-    <div id="edit-div">
-        <input type="hidden" id="eid">
-        Name<input type="text" id="ename"><br>
-        Email<input type="text" id="eemail"><br>
-        Course<select id="ecourse_id">
-            <option value="" selected disabled>select course</option>
+    &lt;table border="1"&gt;
+        &lt;tbody id="rows"&gt;&lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;div id="edit-div"&gt;
+        &lt;input type="hidden" id="eid"&gt;
+        Name&lt;input type="text" id="ename"&gt;&lt;br&gt;
+        Email&lt;input type="text" id="eemail"&gt;&lt;br&gt;
+        Course&lt;select id="ecourse_id"&gt;
+            &lt;option value="" selected disabled&gt;select course&lt;/option&gt;
             @foreach ($data as $content)
-                <option value="{{ $content->id }}">
-                    {{  $content->course_name }}
-                </option>
+                &lt;option value="{{ $content-&gt;id }}"&gt;
+                    {{  $content-&gt;course_name }}
+                &lt;/option&gt;
             @endforeach
-        </select>
-        <input type="submit" id="update-btn" value="Update">
-    </div>
-    <Script>
+        &lt;/select&gt;
+        &lt;input type="submit" id="update-btn" value="Update"&gt;
+    &lt;/div&gt;
+    &lt;Script&gt;
         $(document).ready(function () {
 
             $.ajaxSetup({
@@ -130,20 +154,20 @@ class StudentController extends Controller
                     url: '/student/list',
                     type: 'GET',
                     success: function (data) {
-                        var html = '<tr>' + '<td>' + 'Name' + '</td>' +
-                            '<td>' + 'Email' + '</td>' +
-                            '<td>' + 'Course' + '</td>' +
-                            '<td>' + 'Edit' + '</td>' +
-                            '<td>' + 'Delete' + '</td>' +
-                            '</td></tr>';
+                        var html = '&lt;tr&gt;' + '&lt;td&gt;' + 'Name' + '&lt;/td&gt;' +
+                            '&lt;td&gt;' + 'Email' + '&lt;/td&gt;' +
+                            '&lt;td&gt;' + 'Course' + '&lt;/td&gt;' +
+                            '&lt;td&gt;' + 'Edit' + '&lt;/td&gt;' +
+                            '&lt;td&gt;' + 'Delete' + '&lt;/td&gt;' +
+                            '&lt;/td&gt;&lt;/tr&gt;';
                         $.each(data, function (i, s) {
-                            html += '<tr>' +
-                                '<td>' + s.name + '</td>' +
-                                '<td>' + s.email + '</td>' +
-                                '<td>' + s.course.course_name + '</td>' +
-                                '<td>' + '<button id="edit-btn" data-id="' + s.id + '" data-name="' + s.name + '" data-email="' + s.email + '" data-course_id="' + s.course_id + '">Edit</button>' + '</td>' +
-                                '<td>' + '<button id="delete-btn" data-id="' + s.id + '">Delete</button>' +
-                                '</td></tr>';
+                            html += '&lt;tr&gt;' +
+                                '&lt;td&gt;' + s.name + '&lt;/td&gt;' +
+                                '&lt;td&gt;' + s.email + '&lt;/td&gt;' +
+                                '&lt;td&gt;' + s.course.course_name + '&lt;/td&gt;' +
+                                '&lt;td&gt;' + '&lt;button id="edit-btn" data-id="' + s.id + '" data-name="' + s.name + '" data-email="' + s.email + '" data-course_id="' + s.course_id + '"&gt;Edit&lt;/button&gt;' + '&lt;/td&gt;' +
+                                '&lt;td&gt;' + '&lt;button id="delete-btn" data-id="' + s.id + '"&gt;Delete&lt;/button&gt;' +
+                                '&lt;/td&gt;&lt;/tr&gt;';
                         });
                         $('#rows').html(html);
                     }
@@ -210,16 +234,14 @@ class StudentController extends Controller
                 loadtable();
             })
         });
-    </Script>
-</body>
+    &lt;/Script&gt;
+&lt;/body&gt;
 
-</html>
-</pre>
-
-
-
-
-namespace App\Models;
+&lt;/html&gt;</code></pre>
+</section>
+<section>
+<h2>app/Models/Student.php</h2>
+<pre><code>namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -237,14 +259,13 @@ class Student extends Model
     ];
 
     public function course(){
-          return $this->belongsTo(Course::class);
+          return $this-&gt;belongsTo(Course::class);
     }
-}
-
-
-
-
-namespace App\Models;
+}</code></pre>
+</section>
+<section>
+<h2>app/Models/Course.php</h2>
+<pre><code>namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -258,8 +279,10 @@ class Course extends Model
     ];
 
     public function student(){
-        return $this->hasMany(Student::class);
+        return $this-&gt;hasMany(Student::class);
     }
-}
-</pre>
-</p>
+}</code></pre>
+</section>
+</main>
+</body>
+</html>
